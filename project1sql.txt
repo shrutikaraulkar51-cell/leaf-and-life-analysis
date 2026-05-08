@@ -1,0 +1,1075 @@
+SECTION 1:Basic Operations:-
+CREATE DATABASE - 
+mysql> create database plants;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use plants;
+Database changed
+
+CREATE TABLES - 
+mysql> CREATE TABLE PlantLogs ( log_id INT AUTO_INCREMENT PRIMARY KEY, plant_id INT NOT NULL,moisture_level DECIMAL(5,2)
+    -> CHECK (moisture_level BETWEEN 0 AND 100), temperature DECIMAL(4,2),  humidity DECIMAL(4,2), pump_status
+    -> VARCHAR(10) DEFAULT 'OFF' );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc plantlogs;
++----------------+--------------+------+-----+---------+----------------+
+| Field          | Type         | Null | Key | Default | Extra          |
++----------------+--------------+------+-----+---------+----------------+
+| log_id         | int          | NO   | PRI | NULL    | auto_increment |
+| plant_id       | int          | NO   |     | NULL    |                |
+| moisture_level | decimal(5,2) | YES  |     | NULL    |                |
+| temperature    | decimal(4,2) | YES  |     | NULL    |                |
+| humidity       | decimal(4,2) | YES  |     | NULL    |                |
+| pump_status    | varchar(10)  | YES  |     | OFF     |                |
++----------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.01 sec)
+
+mysql> CREATE TABLE users( user_id int auto_increment primary key,
+    -> username varchar(50) unique not null,
+    -> email varchar(100) not null,
+    -> created_at timestamp default current_timestamp );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> desc users;
++------------+--------------+------+-----+-------------------+-------------------+
+| Field      | Type         | Null | Key | Default           | Extra             |
++------------+--------------+------+-----+-------------------+-------------------+
+| user_id    | int          | NO   | PRI | NULL              | auto_increment    |
+| username   | varchar(50)  | NO   | UNI | NULL              |                   |
+| email      | varchar(100) | NO   |     | NULL              |                   |
+| created_at | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------+--------------+------+-----+-------------------+-------------------+
+4 rows in set (0.01 sec)
+
+mysql> CREATE TABLE plants (plant_id int primary key,
+    -> species_name varchar(50),
+    -> location_zone varchar(30));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc plants;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| plant_id      | int         | NO   | PRI | NULL    |       |
+| species_name  | varchar(50) | YES  |     | NULL    |       |
+| location_zone | varchar(30) | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE fertilizer_schedule (task_id int auto_increment primary key,
+    -> plant_id int,
+    -> fertilizer_type varchar(30),
+    -> amount_grams decimal(5,2),
+    -> next_due_date date,
+    -> foreign key (plant_id) references plants(plant_id));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc fertilizer_schedule;
++-----------------+--------------+------+-----+---------+----------------+
+| Field           | Type         | Null | Key | Default | Extra          |
++-----------------+--------------+------+-----+---------+----------------+
+| task_id         | int          | NO   | PRI | NULL    | auto_increment |
+| plant_id        | int          | YES  | MUL | NULL    |                |
+| fertilizer_type | varchar(30)  | YES  |     | NULL    |                |
+| amount_grams    | decimal(5,2) | YES  |     | NULL    |                |
+| next_due_date   | date         | YES  |     | NULL    |                |
++-----------------+--------------+------+-----+---------+----------------+
+5 rows in set (0.00 sec)
+
+INSERT VALUES - 
+mysql> insert into plantlogs(plant_id, moisture_level, temperature, humidity) values
+    -> (101, 25.0, 35, 34),
+    -> (102, 26.0, 25.67, 45.45),
+    -> (103, 27.28, 25.67, 35),
+    -> (104, 45.66, 54.9, 87),
+    -> (105, 97.48, 78, 44),
+    -> (107, 79.64, 64, 75),
+    -> (108, 32, 56.5, 54),
+    -> (109, 33, 55, 46),
+    -> (110, 45, 45, 55);
+Query OK, 9 rows affected (0.02 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+mysql> select * from plantlogs;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      1 |      101 |          25.00 |       35.00 |    34.00 | OFF         |
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
+|      3 |      103 |          27.28 |       25.67 |    35.00 | OFF         |
+|      4 |      104 |          45.66 |       54.90 |    87.00 | OFF         |
+|      5 |      105 |          97.48 |       78.00 |    44.00 | OFF         |
+|      6 |      107 |          79.64 |       64.00 |    75.00 | OFF         |
+|      7 |      108 |          32.00 |       56.50 |    54.00 | OFF         |
+|      8 |      109 |          33.00 |       55.00 |    46.00 | OFF         |
+|      9 |      110 |          45.00 |       45.00 |    55.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+9 rows in set (0.00 sec)
+
+mysql> insert into users( username, email)
+    -> values
+    -> ('anjali_s', 'anjalisharma1@gmail.com'),
+    -> ('Ajay_r', 'Ajayraut2@gmail.com'),
+    -> ('Shrutika_R', 'Shrutikaraulkar3@gmail.com'),
+    -> ('Bhumi_s', 'bhumisaurkar4@gmail.com'),
+    -> ('sneha_r', 'sneharaut5@gmail.com'),
+    -> ('dhanu_b', 'dhanuborkar6@gmail.com'),
+    -> ('ema_j', 'emajersy7@gmail.com'),
+    -> ('fatima_q', 'fatimaqureshi8@gmail.com'),
+    -> ('gungun_c', 'gungunchaure9@gmail.com'),
+    -> ('harsh_s', 'harshsahare10@gmail.com'),
+    -> ('jay_d', 'jaydeol11@gmail.com'),
+    -> ('kiran_p', 'kiranprakash12@gmail.com'),
+    -> ('leena_r', 'leenaraina13@gmail.com'),
+    -> ('mohan_s', 'mohansaware14@gmail.com'),
+    -> ('neha_b', 'nehabhumi15@gmail.com');
+Query OK, 15 rows affected (0.02 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> select * from users;
++---------+------------+----------------------------+---------------------+
+| user_id | username   | email                      | created_at          |
++---------+------------+----------------------------+---------------------+
+|       1 | anjali_s   | anjalisharma1@gmail.com    | 2026-05-02 10:14:56 |
+|       2 | Ajay_r     | Ajayraut2@gmail.com        | 2026-05-02 10:14:56 |
+|       3 | Shrutika_R | Shrutikaraulkar3@gmail.com | 2026-05-02 10:14:56 |
+|       4 | Bhumi_s    | bhumisaurkar4@gmail.com    | 2026-05-02 10:14:56 |
+|       5 | sneha_r    | sneharaut5@gmail.com       | 2026-05-02 10:14:56 |
+|       6 | dhanu_b    | dhanuborkar6@gmail.com     | 2026-05-02 10:14:56 |
+|       7 | ema_j      | emajersy7@gmail.com        | 2026-05-02 10:14:56 |
+|       8 | fatima_q   | fatimaqureshi8@gmail.com   | 2026-05-02 10:14:56 |
+|       9 | gungun_c   | gungunchaure9@gmail.com    | 2026-05-02 10:14:56 |
+|      10 | harsh_s    | harshsahare10@gmail.com    | 2026-05-02 10:14:56 |
+|      11 | jay_d      | jaydeol11@gmail.com        | 2026-05-02 10:14:56 |
+|      12 | kiran_p    | kiranprakash12@gmail.com   | 2026-05-02 10:14:56 |
+|      13 | leena_r    | leenaraina13@gmail.com     | 2026-05-02 10:14:56 |
+|      14 | mohan_s    | mohansaware14@gmail.com    | 2026-05-02 10:14:56 |
+|      15 | neha_b     | nehabhumi15@gmail.com      | 2026-05-02 10:14:56 |
++---------+------------+----------------------------+---------------------+
+15 rows in set (0.00 sec)
+
+mysql> insert into plants( plant_id, species_name, location_zone)
+    -> values
+    -> (101,'Aloe vera', 'Indoor-window'),
+    -> (102,'Tomato', 'Balcony-east'),
+    -> (103, 'Basil', 'Kitchen-shelf'),
+    -> (104, 'tulsi', 'outdoor'),
+    -> (105, 'maize', 'kitchen-garden'),
+    -> (106, 'Mango', 'outdoor'),
+    -> (107, 'sunflower', 'Balcony-east'),
+    -> (108, 'peanuts', 'kitchen-garden'),
+    -> (109, 'Roses', 'Outdoore-garden'),
+    -> (110, 'Rice', 'kitchen-shelf'),
+    -> (111, 'Hibiscus', 'Balcony-west'),
+    -> (112, 'mint', 'kitchen-garden'),
+    -> (113, 'Lotus', 'ourdoor-garden');
+Query OK, 13 rows affected (0.02 sec)
+Records: 13  Duplicates: 0  Warnings: 0
+
+mysql> select * from plants;
++----------+--------------+-----------------+
+| plant_id | species_name | location_zone   |
++----------+--------------+-----------------+
+|      101 | Aloe vera    | Indoor-window   |
+|      102 | Tomato       | Balcony-east    |
+|      103 | Basil        | Kitchen-shelf   |
+|      104 | tulsi        | outdoor         |
+|      105 | maize        | kitchen-garden  |
+|      106 | Mango        | outdoor         |
+|      107 | sunflower    | Balcony-east    |
+|      108 | peanuts      | kitchen-garden  |
+|      109 | Roses        | Outdoore-garden |
+|      110 | Rice         | kitchen-shelf   |
+|      111 | Hibiscus     | Balcony-west    |
+|      112 | mint         | kitchen-garden  |
+|      113 | Lotus        | ourdoor-garden  |
++----------+--------------+-----------------+
+13 rows in set (0.00 sec)
+
+mysql> insert into fertilizer_schedule(plant_id, fertilizer_type, amount_grams, next_due_date)
+    -> values
+    -> (101, 'liquid food', 5.00, '2026-05-05'),
+    -> (102, 'Organic compost', 50.00, '2026-05-06'),
+    -> (103, 'Nitrogen rich mix', 10.00, '2026-05-07'),
+    -> (104, 'Organic fertilizer',50.0, '2026-05-08'),
+    -> (105, 'phosphate mix' ,2.00, '2026-05-09'),
+    -> (106, 'potassium fer', 5.00, '2026-05-10'),
+    -> (107, 'Orgganic compost', 40.45, '2026-05-12'),
+    -> (108, 'Liquid food', 6.4, '2026-05-12'),
+    -> (109, 'nitrogen mix', 12.5, '2026-05-15'),
+    -> (110, 'potassium mix', 12.5, '2026-05-16');
+Query OK, 10 rows affected (0.02 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from fertilizer_schedule;
++---------+----------+--------------------+--------------+---------------+
+| task_id | plant_id | fertilizer_type    | amount_grams | next_due_date |
++---------+----------+--------------------+--------------+---------------+
+|       1 |      101 | liquid food        |         5.00 | 2026-05-05    |
+|       2 |      102 | Organic compost    |        50.00 | 2026-05-06    |
+|       3 |      103 | Nitrogen rich mix  |        10.00 | 2026-05-07    |
+|       4 |      104 | Organic fertilizer |        50.00 | 2026-05-08    |
+|       5 |      105 | phosphate mix      |         2.00 | 2026-05-09    |
+|       6 |      106 | potassium fer      |         5.00 | 2026-05-10    |
+|       7 |      107 | Orgganic compost   |        40.45 | 2026-05-12    |
+|       8 |      108 | Liquid food        |         6.40 | 2026-05-12    |
+|       9 |      109 | nitrogen mix       |        12.50 | 2026-05-15    |
+|      10 |      110 | potassium mix      |        12.50 | 2026-05-16    |
++---------+----------+--------------------+--------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql> select plant_id, humidity from plantlogs;
++----------+----------+
+| plant_id | humidity |
++----------+----------+
+|      101 |    34.00 |
+|      102 |    45.45 |
+|      103 |    35.00 |
+|      104 |    87.00 |
+|      105 |    44.00 |
+|      107 |    75.00 |
+|      108 |    54.00 |
+|      109 |    46.00 |
+|      110 |    55.00 |
++----------+----------+
+9 rows in set (0.09 sec)
+
+mysql> select username, created_at from users;
++------------+---------------------+
+| username   | created_at          |
++------------+---------------------+
+| anjali_s   | 2026-05-02 10:14:56 |
+| Ajay_r     | 2026-05-02 10:14:56 |
+| Shrutika_R | 2026-05-02 10:14:56 |
+| Bhumi_s    | 2026-05-02 10:14:56 |
+| sneha_r    | 2026-05-02 10:14:56 |
+| dhanu_b    | 2026-05-02 10:14:56 |
+| ema_j      | 2026-05-02 10:14:56 |
+| fatima_q   | 2026-05-02 10:14:56 |
+| gungun_c   | 2026-05-02 10:14:56 |
+| harsh_s    | 2026-05-02 10:14:56 |
+| jay_d      | 2026-05-02 10:14:56 |
+| kiran_p    | 2026-05-02 10:14:56 |
+| leena_r    | 2026-05-02 10:14:56 |
+| mohan_s    | 2026-05-02 10:14:56 |
+| neha_b     | 2026-05-02 10:14:56 |
++------------+---------------------+
+15 rows in set (0.01 sec)
+
+mysql> select species_name from plants;
++--------------+
+| species_name |
++--------------+
+| Aloe vera    |
+| Tomato       |
+| Basil        |
+| tulsi        |
+| maize        |
+| Mango        |
+| sunflower    |
+| peanuts      |
+| Roses        |
+| Rice         |
+| Hibiscus     |
+| mint         |
+| Lotus        |
++--------------+
+13 rows in set (0.01 sec)
+
+mysql> select plant_id, fertilizer_type from fertilizer_schedule;
++----------+--------------------+
+| plant_id | fertilizer_type    |
++----------+--------------------+
+|      101 | liquid food        |
+|      102 | Organic compost    |
+|      103 | Nitrogen rich mix  |
+|      104 | Organic fertilizer |
+|      105 | phosphate mix      |
+|      106 | potassium fer      |
+|      107 | Orgganic compost   |
+|      108 | Liquid food        |
+|      109 | nitrogen mix       |
+|      110 | potassium mix      |
++----------+--------------------+
+10 rows in set (0.01 sec)
+
+SECTION 2:QUERY AND FILTERING:-
+WHERE/AND-
+mysql> select * from fertilizer_schedule where plant_id>105 and amount_grams>10 ;
++---------+----------+------------------+--------------+---------------+
+| task_id | plant_id | fertilizer_type  | amount_grams | next_due_date |
++---------+----------+------------------+--------------+---------------+
+|       7 |      107 | Orgganic compost |        40.45 | 2026-05-12    |
+|       9 |      109 | nitrogen mix     |        12.50 | 2026-05-15    |
+|      10 |      110 | potassium mix    |        12.50 | 2026-05-16    |
++---------+----------+------------------+--------------+---------------+
+3 rows in set (0.04 sec)
+
+mysql> select * from plants where location_zone like '%kitchen%';
++----------+--------------+----------------+
+| plant_id | species_name | location_zone  |
++----------+--------------+----------------+
+|      103 | Basil        | Kitchen-shelf  |
+|      105 | maize        | kitchen-garden |
+|      108 | peanuts      | kitchen-garden |
+|      110 | Rice         | kitchen-shelf  |
+|      112 | mint         | kitchen-garden |
++----------+--------------+----------------+
+5 rows in set (0.01 sec)
+
+mysql> select * from plantlogs where plant_id=102 and moisture_level<30.00;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+1 row in set (0.00 sec)
+
+IN-
+mysql> select * from users where user_id in(3,10);
++---------+------------+----------------------------+---------------------+
+| user_id | username   | email                      | created_at          |
++---------+------------+----------------------------+---------------------+
+|       3 | Shrutika_R | Shrutikaraulkar3@gmail.com | 2026-05-02 10:14:56 |
+|      10 | harsh_s    | harshsahare10@gmail.com    | 2026-05-02 10:14:56 |
++---------+------------+----------------------------+---------------------+
+2 rows in set (0.01 sec)
+
+mysql> select * from plants where location_zone not in ('kitchen','outdoor');
++----------+--------------+-----------------+
+| plant_id | species_name | location_zone   |
++----------+--------------+-----------------+
+|      101 | roses        | Indoor-window   |
+|      102 | Tomato       | Balcony-east    |
+|      103 | Basil        | Kitchen-shelf   |
+|      105 | maize        | kitchen-garden  |
+|      107 | sunflower    | Balcony-east    |
+|      108 | peanuts      | kitchen-garden  |
+|      109 | Roses        | Outdoore-garden |
+|      110 | Rice         | kitchen-shelf   |
+|      111 | Hibiscus     | Balcony-west    |
+|      112 | mint         | kitchen-garden  |
+|      113 | Lotus        | ourdoor-garden  |
++----------+--------------+-----------------+
+11 rows in set (0.00 sec)
+
+BETWEEN-
+mysql> select * from plantlogs where moisture_level between 25 and 30;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      1 |      101 |          25.00 |       35.00 |    34.00 | OFF         |
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
+|      3 |      103 |          27.28 |       25.67 |    35.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from plantlogs where plant_id =102 and humidity between 40.0 and 60.0;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+1 row in set (0.00 sec)
+
+LIKE-
+mysql> select * from plants where species_name like 'm%';
++----------+--------------+----------------+
+| plant_id | species_name | location_zone  |
++----------+--------------+----------------+
+|      105 | maize        | kitchen-garden |
+|      106 | Mango        | outdoor        |
+|      112 | mint         | kitchen-garden |
++----------+--------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> select plant_id, temperature, humidity from plantlogs where plant_id=105 and temperature between 25 and 100;
++----------+-------------+----------+
+| plant_id | temperature | humidity |
++----------+-------------+----------+
+|      105 |       78.00 |    44.00 |
++----------+-------------+----------+
+1 row in set (0.00 sec)
+
+DISTINCT-
+mysql> select distinct fertilizer_type from fertilizer_schedule;
++--------------------+
+| fertilizer_type    |
++--------------------+
+| liquid food        |
+| Organic compost    |
+| Nitrogen rich mix  |
+| Organic fertilizer |
+| phosphate mix      |
+| potassium fer      |
+| Orgganic compost   |
+| nitrogen mix       |
+| potassium mix      |
++--------------------+
+9 rows in set (0.02 sec)
+
+mysql> select distinct location_zone from plants;
++-----------------+
+| location_zone   |
++-----------------+
+| Indoor-window   |
+| Balcony-east    |
+| Kitchen-shelf   |
+| outdoor         |
+| kitchen-garden  |
+| Outdoore-garden |
+| Balcony-west    |
+| ourdoor-garden  |
++-----------------+
+8 rows in set (0.00 sec)
+
+mysql> select distinct plant_id, species_name from plants where plant_id between 105 and 110 and species_name like '%s';
++----------+--------------+
+| plant_id | species_name |
++----------+--------------+
+|      108 | peanuts      |
+|      109 | Roses        |
++----------+--------------+
+2 rows in set (0.01 sec)
+
+SECTION 3:RESULT CONTROL:-
+ORDER BY, LIMIT-
+mysql> select * from fertilizer_schedule order by amount_grams;
++---------+----------+--------------------+--------------+---------------+
+| task_id | plant_id | fertilizer_type    | amount_grams | next_due_date |
++---------+----------+--------------------+--------------+---------------+
+|       5 |      105 | phosphate mix      |         2.00 | 2026-05-09    |
+|       1 |      101 | liquid food        |         5.00 | 2026-05-05    |
+|       6 |      106 | potassium fer      |         5.00 | 2026-05-10    |
+|       8 |      108 | Liquid food        |         6.40 | 2026-05-12    |
+|       3 |      103 | Nitrogen rich mix  |        10.00 | 2026-05-07    |
+|       9 |      109 | nitrogen mix       |        12.50 | 2026-05-15    |
+|      10 |      110 | potassium mix      |        12.50 | 2026-05-16    |
+|       7 |      107 | Orgganic compost   |        40.45 | 2026-05-12    |
+|       2 |      102 | Organic compost    |        50.00 | 2026-05-06    |
+|       4 |      104 | Organic fertilizer |        50.00 | 2026-05-08    |
++---------+----------+--------------------+--------------+---------------+
+10 rows in set (0.06 sec)
+
+mysql> select username, email from users order by username asc, email desc;
++------------+----------------------------+
+| username   | email                      |
++------------+----------------------------+
+| Ajay_r     | Ajayraut2@gmail.com        |
+| anjali_s   | anjalisharma1@gmail.com    |
+| Bhumi_s    | bhumisaurkar4@gmail.com    |
+| dhanu_b    | dhanuborkar6@gmail.com     |
+| ema_j      | emajersy7@gmail.com        |
+| fatima_q   | fatimaqureshi8@gmail.com   |
+| gungun_c   | gungunchaure9@gmail.com    |
+| harsh_s    | harshsahare10@gmail.com    |
+| jay_d      | jaydeol11@gmail.com        |
+| kiran_p    | kiranprakash12@gmail.com   |
+| leena_r    | leenaraina13@gmail.com     |
+| mohan_s    | mohansaware14@gmail.com    |
+| neha_b     | nehabhumi15@gmail.com      |
+| Shrutika_R | Shrutikaraulkar3@gmail.com |
+| sneha_r    | sneharaut5@gmail.com       |
++------------+----------------------------+
+15 rows in set (0.00 sec)
+
+mysql> select * from plantlogs order by temperature desc limit 5;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      5 |      105 |          97.48 |       78.00 |    44.00 | OFF         |
+|      6 |      107 |          79.64 |       64.00 |    75.00 | OFF         |
+|      7 |      108 |          32.00 |       56.50 |    54.00 | OFF         |
+|      8 |      109 |          33.00 |       55.00 |    46.00 | OFF         |
+|      4 |      104 |          45.66 |       54.90 |    87.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+5 rows in set (0.03 sec)
+
+mysql> select * from plantlogs order by temperature desc limit 6,5;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      1 |      101 |          25.00 |       35.00 |    34.00 | OFF         |
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
+|      3 |      103 |          27.28 |       25.67 |    35.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from users order by username desc limit 5 offset 1;
++---------+------------+----------------------------+---------------------+
+| user_id | username   | email                      | created_at          |
++---------+------------+----------------------------+---------------------+
+|       3 | Shrutika_R | Shrutikaraulkar3@gmail.com | 2026-05-02 10:14:56 |
+|      15 | neha_b     | nehabhumi15@gmail.com      | 2026-05-02 10:14:56 |
+|      14 | mohan_s    | mohansaware14@gmail.com    | 2026-05-02 10:14:56 |
+|      13 | leena_r    | leenaraina13@gmail.com     | 2026-05-02 10:14:56 |
+|      12 | kiran_p    | kiranprakash12@gmail.com   | 2026-05-02 10:14:56 |
++---------+------------+----------------------------+---------------------+
+5 rows in set (0.01 sec)
+
+SECTION 3:FUNCTIONS:-
+STRING FUNCTIONS-(UPPER AND LOWER , LENGTH)
+mysql> select upper(username) as name, upper(email) as email from users;
++------------+----------------------------+
+| name       | email                      |
++------------+----------------------------+
+| ANJALI_S   | ANJALISHARMA1@GMAIL.COM    |
+| AJAY_R     | AJAYRAUT2@GMAIL.COM        |
+| SHRUTIKA_R | SHRUTIKARAULKAR3@GMAIL.COM |
+| BHUMI_S    | BHUMISAURKAR4@GMAIL.COM    |
+| SNEHA_R    | SNEHARAUT5@GMAIL.COM       |
+| DHANU_B    | DHANUBORKAR6@GMAIL.COM     |
+| EMA_J      | EMAJERSY7@GMAIL.COM        |
+| FATIMA_Q   | FATIMAQURESHI8@GMAIL.COM   |
+| GUNGUN_C   | GUNGUNCHAURE9@GMAIL.COM    |
+| HARSH_S    | HARSHSAHARE10@GMAIL.COM    |
+| JAY_D      | JAYDEOL11@GMAIL.COM        |
+| KIRAN_P    | KIRANPRAKASH12@GMAIL.COM   |
+| LEENA_R    | LEENARAINA13@GMAIL.COM     |
+| MOHAN_S    | MOHANSAWARE14@GMAIL.COM    |
+| NEHA_B     | NEHABHUMI15@GMAIL.COM      |
++------------+----------------------------+
+15 rows in set (0.00 sec)
+
+mysql> select upper(username) as name, lower(email) as email from users;
++------------+----------------------------+
+| name       | email                      |
++------------+----------------------------+
+| ANJALI_S   | anjalisharma1@gmail.com    |
+| AJAY_R     | ajayraut2@gmail.com        |
+| SHRUTIKA_R | shrutikaraulkar3@gmail.com |
+| BHUMI_S    | bhumisaurkar4@gmail.com    |
+| SNEHA_R    | sneharaut5@gmail.com       |
+| DHANU_B    | dhanuborkar6@gmail.com     |
+| EMA_J      | emajersy7@gmail.com        |
+| FATIMA_Q   | fatimaqureshi8@gmail.com   |
+| GUNGUN_C   | gungunchaure9@gmail.com    |
+| HARSH_S    | harshsahare10@gmail.com    |
+| JAY_D      | jaydeol11@gmail.com        |
+| KIRAN_P    | kiranprakash12@gmail.com   |
+| LEENA_R    | leenaraina13@gmail.com     |
+| MOHAN_S    | mohansaware14@gmail.com    |
+| NEHA_B     | nehabhumi15@gmail.com      |
++------------+----------------------------+
+15 rows in set (0.01 sec)
+
+mysql> select task_id, upper(fertilizer_type) as F_type, amount_grams from fertilizer_schedule where fertilizer_type='liquid food';
++---------+-------------+--------------+
+| task_id | F_type      | amount_grams |
++---------+-------------+--------------+
+|       1 | LIQUID FOOD |         5.00 |
+|       8 | LIQUID FOOD |         6.40 |
++---------+-------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> select log_id ,moisture_level, humidity from plantlogs where length(moisture_level)!=10;
++--------+----------------+----------+
+| log_id | moisture_level | humidity |
++--------+----------------+----------+
+|      1 |          25.00 |    34.00 |
+|      2 |          26.00 |    45.45 |
+|      3 |          27.28 |    35.00 |
+|      4 |          45.66 |    87.00 |
+|      5 |          97.48 |    44.00 |
+|      6 |          79.64 |    75.00 |
+|      7 |          32.00 |    54.00 |
+|      8 |          33.00 |    46.00 |
+|      9 |          45.00 |    55.00 |
++--------+----------------+----------+
+9 rows in set (0.01 sec)
+
+mysql> select log_id ,length(moisture_level) as M_level , humidity from plantlogs where length(moisture_level)!=10;
++--------+---------+----------+
+| log_id | M_level | humidity |
++--------+---------+----------+
+|      1 |       5 |    34.00 |
+|      2 |       5 |    45.45 |
+|      3 |       5 |    35.00 |
+|      4 |       5 |    87.00 |
+|      5 |       5 |    44.00 |
+|      6 |       5 |    75.00 |
+|      7 |       5 |    54.00 |
+|      8 |       5 |    46.00 |
+|      9 |       5 |    55.00 |
++--------+---------+----------+
+9 rows in set (0.00 sec)
+
+NUMERIC FUNCTIONS-(ROUND, CEIL, FLOOR)
+mysql> select plant_id, humidity, round(temperature,2) as R_temp from plantlogs;
++----------+----------+--------+
+| plant_id | humidity | R_temp |
++----------+----------+--------+
+|      101 |    34.00 |  35.00 |
+|      102 |    45.45 |  25.67 |
+|      103 |    35.00 |  25.67 |
+|      104 |    87.00 |  54.90 |
+|      105 |    44.00 |  78.00 |
+|      107 |    75.00 |  64.00 |
+|      108 |    54.00 |  56.50 |
+|      109 |    46.00 |  55.00 |
+|      110 |    55.00 |  45.00 |
++----------+----------+--------+
+9 rows in set (0.00 sec)
+
+ysql> select plant_id, humidity, ceil(temperature*6) as R_temp from plantlogs;
++----------+----------+--------+
+| plant_id | humidity | R_temp |
++----------+----------+--------+
+|      101 |    34.00 |    210 |
+|      102 |    45.45 |    155 |
+|      103 |    35.00 |    155 |
+|      104 |    87.00 |    330 |
+|      105 |    44.00 |    468 |
+|      107 |    75.00 |    384 |
+|      108 |    54.00 |    339 |
+|      109 |    46.00 |    330 |
+|      110 |    55.00 |    270 |
++----------+----------+--------+
+9 rows in set (0.00 sec)
+
+mysql> select plant_id, fertilizer_type, floor(amount_grams) as A_grams from fertilizer_schedule;
++----------+--------------------+---------+
+| plant_id | fertilizer_type    | A_grams |
++----------+--------------------+---------+
+|      101 | liquid food        |       5 |
+|      102 | Organic compost    |      50 |
+|      103 | Nitrogen rich mix  |      10 |
+|      104 | Organic fertilizer |      50 |
+|      105 | phosphate mix      |       2 |
+|      106 | potassium fer      |       5 |
+|      107 | Orgganic compost   |      40 |
+|      108 | Liquid food        |       6 |
+|      109 | nitrogen mix       |      12 |
+|      110 | potassium mix      |      12 |
++----------+--------------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> select plant_id, fertilizer_type, floor(amount_grams+10) as A_grams from fertilizer_schedule;
++----------+--------------------+---------+
+| plant_id | fertilizer_type    | A_grams |
++----------+--------------------+---------+
+|      101 | liquid food        |      15 |
+|      102 | Organic compost    |      60 |
+|      103 | Nitrogen rich mix  |      20 |
+|      104 | Organic fertilizer |      60 |
+|      105 | phosphate mix      |      12 |
+|      106 | potassium fer      |      15 |
+|      107 | Orgganic compost   |      50 |
+|      108 | Liquid food        |      16 |
+|      109 | nitrogen mix       |      22 |
+|      110 | potassium mix      |      22 |
++----------+--------------------+---------+
+10 rows in set (0.00 sec)
+
+DATE FUNCTIONS-(NOW, CURDATE)
+
+SECTION 4:-AGGREGATION-(COUNT, SUM, AVG, MIN, MAX)
+mysql> select count(plant_id) from fertilizer_schedule;
++-----------------+
+| count(plant_id) |
++-----------------+
+|              10 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> select avg(temperature) from plantlogs;
++------------------+
+| avg(temperature) |
++------------------+
+|        48.860000 |
++------------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from plantlogs;
++----------+
+| count(*) |
++----------+
+|        9 |
++----------+
+1 row in set (0.03 sec)
+
+mysql> select avg(temperature) from plantlogs where humidity>50 and temperature <70;
++------------------+
+| avg(temperature) |
++------------------+
+|        55.100000 |
++------------------+
+1 row in set (0.00 sec)
+
+GROUP BY AND HAVING-
+mysql> select user_id, email, count(*) as user_count, created_at from users group by user_id;
++---------+----------------------------+------------+---------------------+
+| user_id | email                      | user_count | created_at          |
++---------+----------------------------+------------+---------------------+
+|       1 | anjalisharma1@gmail.com    |          1 | 2026-05-02 10:14:56 |
+|       2 | Ajayraut2@gmail.com        |          1 | 2026-05-02 10:14:56 |
+|       3 | Shrutikaraulkar3@gmail.com |          1 | 2026-05-02 10:14:56 |
+|       4 | bhumisaurkar4@gmail.com    |          1 | 2026-05-02 10:14:56 |
+|       5 | sneharaut5@gmail.com       |          1 | 2026-05-02 10:14:56 |
+|       6 | dhanuborkar6@gmail.com     |          1 | 2026-05-02 10:14:56 |
+|       7 | emajersy7@gmail.com        |          1 | 2026-05-02 10:14:56 |
+|       8 | fatimaqureshi8@gmail.com   |          1 | 2026-05-02 10:14:56 |
+|       9 | gungunchaure9@gmail.com    |          1 | 2026-05-02 10:14:56 |
+|      10 | harshsahare10@gmail.com    |          1 | 2026-05-02 10:14:56 |
+|      11 | jaydeol11@gmail.com        |          1 | 2026-05-02 10:14:56 |
+|      12 | kiranprakash12@gmail.com   |          1 | 2026-05-02 10:14:56 |
+|      13 | leenaraina13@gmail.com     |          1 | 2026-05-02 10:14:56 |
+|      14 | mohansaware14@gmail.com    |          1 | 2026-05-02 10:14:56 |
+|      15 | nehabhumi15@gmail.com      |          1 | 2026-05-02 10:14:56 |
++---------+----------------------------+------------+---------------------+
+15 rows in set (0.00 sec)
+
+mysql> select fertilizer_type, count(fertilizer_type) as fertilizer_count from fertilizer_schedule group by fertilizer_type;
++--------------------+------------------+
+| fertilizer_type    | fertilizer_count |
++--------------------+------------------+
+| liquid food        |                2 |
+| Organic compost    |                1 |
+| Nitrogen rich mix  |                1 |
+| Organic fertilizer |                1 |
+| phosphate mix      |                1 |
+| potassium fer      |                1 |
+| Orgganic compost   |                1 |
+| nitrogen mix       |                1 |
+| potassium mix      |                1 |
++--------------------+------------------+
+9 rows in set (0.03 sec)
+
+mysql> select fertilizer_type, avg(amount_grams) as fertilizer_count from fertilizer_schedule group by fertilizer_type having avg(amount_grams)<=40;
++-------------------+------------------+
+| fertilizer_type   | fertilizer_count |
++-------------------+------------------+
+| liquid food       |         5.700000 |
+| Nitrogen rich mix |        10.000000 |
+| phosphate mix     |         2.000000 |
+| potassium fer     |         5.000000 |
+| nitrogen mix      |        12.500000 |
+| potassium mix     |        12.500000 |
++-------------------+------------------+
+6 rows in set (0.00 sec)
+
+SECTION 5:-MULTI-TABLE(JOINS) -
+INNER JOIN - 
+mysql> select plants.species_name, fertilizer_schedule.fertilizer_type, fertilizer_schedule.next_due_date from plants inner join fertilizer_schedule on plants.plant_id= fertilizer_schedule. plant_id;
++--------------+--------------------+---------------+
+| species_name | fertilizer_type    | next_due_date |
++--------------+--------------------+---------------+
+| Aloe vera    | liquid food        | 2026-05-05    |
+| Tomato       | Organic compost    | 2026-05-06    |
+| Basil        | Nitrogen rich mix  | 2026-05-07    |
+| tulsi        | Organic fertilizer | 2026-05-08    |
+| maize        | phosphate mix      | 2026-05-09    |
+| Mango        | potassium fer      | 2026-05-10    |
+| sunflower    | Orgganic compost   | 2026-05-12    |
+| peanuts      | Liquid food        | 2026-05-12    |
+| Roses        | nitrogen mix       | 2026-05-15    |
+| Rice         | potassium mix      | 2026-05-16    |
++--------------+--------------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql> select plants.species_name, plants.location_zone, fertilizer_schedule.amount_grams, fertilizer_schedule.next_due_date from plants
+    -> inner join
+    -> fertilizer_schedule on plants.plant_id=fertilizer_schedule.plant_id where fertilizer_schedule.next_due_date='2026-05-10';
++--------------+---------------+--------------+---------------+
+| species_name | location_zone | amount_grams | next_due_date |
++--------------+---------------+--------------+---------------+
+| Mango        | outdoor       |         5.00 | 2026-05-10    |
++--------------+---------------+--------------+---------------+
+1 row in set (0.01 sec)
+
+mysql> select plantlogs.plant_id, plants.species_name, fertilizer_schedule. fertilizer_type, fertilizer_schedule.amount_grams from plantlogs inner join plants
+    -> on plants.plant_id=plantlogs.plant_id
+    -> inner join
+    -> fertilizer_schedule on plants.plant_id=fertilizer_schedule.plant_id where amount_grams>=10;
++----------+--------------+--------------------+--------------+
+| plant_id | species_name | fertilizer_type    | amount_grams |
++----------+--------------+--------------------+--------------+
+|      102 | Tomato       | Organic compost    |        50.00 |
+|      103 | Basil        | Nitrogen rich mix  |        10.00 |
+|      104 | tulsi        | Organic fertilizer |        50.00 |
+|      107 | sunflower    | Orgganic compost   |        40.45 |
+|      109 | Roses        | nitrogen mix       |        12.50 |
+|      110 | Rice         | potassium mix      |        12.50 |
++----------+--------------+--------------------+--------------+
+6 rows in set (0.01 sec)
+
+LEFT JOIN - 
+mysql> select fertilizer_schedule.fertilizer_type, plantlogs.moisture_level from fertilizer_schedule left join plantlogs on fertilizer_schedule.plant_id=plantlogs.plant_id;
++--------------------+----------------+
+| fertilizer_type    | moisture_level |
++--------------------+----------------+
+| liquid food        |          25.00 |
+| Organic compost    |          26.00 |
+| Nitrogen rich mix  |          27.28 |
+| Organic fertilizer |          45.66 |
+| phosphate mix      |          97.48 |
+| potassium fer      |           NULL |
+| Orgganic compost   |          79.64 |
+| Liquid food        |          32.00 |
+| nitrogen mix       |          33.00 |
+| potassium mix      |          45.00 |
++--------------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> select plants.plant_id,plants.species_name, fertilizer_schedule.amount_grams, plantlogs.humidity from fertilizer_schedule
+    -> left join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> left join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> where plants.plant_id between 101 and 105 and amount_grams>5;
++----------+--------------+--------------+----------+
+| plant_id | species_name | amount_grams | humidity |
++----------+--------------+--------------+----------+
+|      102 | Tomato       |        50.00 |    45.45 |
+|      103 | Basil        |        10.00 |    35.00 |
+|      104 | tulsi        |        50.00 |    87.00 |
++----------+--------------+--------------+----------+
+3 rows in set (0.00 sec)
+
+RIGHT JOIN - 
+mysql> select plants.plant_id,plants.species_name, fertilizer_schedule.amount_grams , plantlogs.humidity from fertilizer_schedule
+    -> right join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> right join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> where plantlogs.humidity>20 order by amount_grams asc, humidity asc;
++----------+--------------+--------------+----------+
+| plant_id | species_name | amount_grams | humidity |
++----------+--------------+--------------+----------+
+|      105 | maize        |         2.00 |    44.00 |
+|      101 | Aloe vera    |         5.00 |    34.00 |
+|      108 | peanuts      |         6.40 |    54.00 |
+|      103 | Basil        |        10.00 |    35.00 |
+|      109 | Roses        |        12.50 |    46.00 |
+|      110 | Rice         |        12.50 |    55.00 |
+|      107 | sunflower    |        40.45 |    75.00 |
+|      102 | Tomato       |        50.00 |    45.45 |
+|      104 | tulsi        |        50.00 |    87.00 |
++----------+--------------+--------------+----------+
+9 rows in set (0.00 sec)
+
+mysql> update plantlogs set pump_status='ON' where plant_id=105;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+mysql> update plantlogs set pump_status='ON' where plant_id=106;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> update plantlogs set pump_status='ON' where plant_id=109;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+mysql> select plants.plant_id, plants.location_zone, fertilizer_schedule.next_due_date, plantlogs.temperature, plantlogs.pump_status from fertilizer_schedule
+    -> right join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> right join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> where plantlogs.temperature!=25 and pump_status='ON'
+    -> order by next_due_date desc limit 5;
++----------+-----------------+---------------+-------------+-------------+
+| plant_id | location_zone   | next_due_date | temperature | pump_status |
++----------+-----------------+---------------+-------------+-------------+
+|      109 | Outdoore-garden | 2026-05-15    |       55.00 | ON          |
+|      105 | kitchen-garden  | 2026-05-09    |       78.00 | ON          |
++----------+-----------------+---------------+-------------+-------------+
+2 rows in set (0.00 sec)
+
+FULL JOIN - 
+mysql> select plants.plant_id, plants.species_name, plantlogs.moisture_level  from plantlogs
+    -> left join plants on plantlogs.plant_id=plants.plant_id
+    -> union
+    -> select plants.plant_id, plants.species_name, plantlogs.moisture_level  from plantlogs
+    -> right join plants on plantlogs.plant_id=plants.plant_id
+    -> ;
++----------+--------------+----------------+
+| plant_id | species_name | moisture_level |
++----------+--------------+----------------+
+|      101 | Aloe vera    |          25.00 |
+|      102 | Tomato       |          26.00 |
+|      103 | Basil        |          27.28 |
+|      104 | tulsi        |          45.66 |
+|      105 | maize        |          97.48 |
+|      107 | sunflower    |          79.64 |
+|      108 | peanuts      |          32.00 |
+|      109 | Roses        |          33.00 |
+|      110 | Rice         |          45.00 |
+|      106 | Mango        |           NULL |
+|      111 | Hibiscus     |           NULL |
+|      112 | mint         |           NULL |
+|      113 | Lotus        |           NULL |
++----------+--------------+----------------+
+13 rows in set (0.01 sec)
+
+mysql> select plants.plant_id, plants.species_name, plantlogs.moisture_level, fertilizer_schedule.fertilizer_type from fertilizer_schedule
+    -> left join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> left join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> union
+    -> select plants.plant_id, plants.species_name, plantlogs.moisture_level, fertilizer_schedule.fertilizer_type from fertilizer_schedule
+    -> right join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> right join plantlogs on plants.plant_id=plantlogs.plant_id;
++----------+--------------+----------------+--------------------+
+| plant_id | species_name | moisture_level | fertilizer_type    |
++----------+--------------+----------------+--------------------+
+|      101 | Aloe vera    |          25.00 | liquid food        |
+|      102 | Tomato       |          26.00 | Organic compost    |
+|      103 | Basil        |          27.28 | Nitrogen rich mix  |
+|      104 | tulsi        |          45.66 | Organic fertilizer |
+|      105 | maize        |          97.48 | phosphate mix      |
+|      106 | Mango        |           NULL | potassium fer      |
+|      107 | sunflower    |          79.64 | Orgganic compost   |
+|      108 | peanuts      |          32.00 | Liquid food        |
+|      109 | Roses        |          33.00 | nitrogen mix       |
+|      110 | Rice         |          45.00 | potassium mix      |
++----------+--------------+----------------+--------------------+
+10 rows in set (0.01 sec)
+
+mysql> select plants.plant_id, plants.location_zone, plantlogs.humidity, fertilizer_schedule.amount_grams from fertilizer_schedule
+    -> left join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> left join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> union
+    -> select plants.plant_id, plants.location_zone, plantlogs.humidity, fertilizer_schedule.amount_grams from fertilizer_schedule
+    -> right join plants on fertilizer_schedule.plant_id=plants.plant_id
+    -> right join plantlogs on plants.plant_id=plantlogs.plant_id
+    -> where plants.location_zone='kitchen-shelf';
++----------+-----------------+----------+--------------+
+| plant_id | location_zone   | humidity | amount_grams |
++----------+-----------------+----------+--------------+
+|      101 | Indoor-window   |    34.00 |         5.00 |
+|      102 | Balcony-east    |    45.45 |        50.00 |
+|      103 | Kitchen-shelf   |    35.00 |        10.00 |
+|      104 | outdoor         |    87.00 |        50.00 |
+|      105 | kitchen-garden  |    44.00 |         2.00 |
+|      106 | outdoor         |     NULL |         5.00 |
+|      107 | Balcony-east    |    75.00 |        40.45 |
+|      108 | kitchen-garden  |    54.00 |         6.40 |
+|      109 | Outdoore-garden |    46.00 |        12.50 |
+|      110 | kitchen-shelf   |    55.00 |        12.50 |
++----------+-----------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+SECTION 6:-ADVANCED SQL-
+SUBQUERY AND INDEX-
+mysql> select * from plantlogs where moisture_level >(select max(temperature) from plantlogs);
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      5 |      105 |          97.48 |       78.00 |    44.00 | ON          |
+|      6 |      107 |          79.64 |       64.00 |    75.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from plantlogs where plant_id in (select plant_id from plants where location_zone='kitchen-shelf');
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      3 |      103 |          27.28 |       25.67 |    35.00 | OFF         |
+|      9 |      110 |          45.00 |       45.00 |    55.00 | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+2 rows in set (0.00 sec)
+
+ysql> select species_name,(select max(moisture_level) from plantlogs where plantlogs.plant_id) as moisture_record from plants;
++--------------+-----------------+
+| species_name | moisture_record |
++--------------+-----------------+
+| Aloe vera    |           97.48 |
+| Tomato       |           97.48 |
+| Basil        |           97.48 |
+| tulsi        |           97.48 |
+| maize        |           97.48 |
+| Mango        |           97.48 |
+| sunflower    |           97.48 |
+| peanuts      |           97.48 |
+| Roses        |           97.48 |
+| Rice         |           97.48 |
+| Hibiscus     |           97.48 |
+| mint         |           97.48 |
+| Lotus        |           97.48 |
++--------------+-----------------+
+13 rows in set (0.00 sec)
+
+mysql> select * from(select moisture_level from plants inner join plantlogs on plants.plant_id=plantlogs.plant_id) as plant_data where moisture_level < (select avg(moisture_level) from plantlogs);
++----------------+
+| moisture_level |
++----------------+
+|          25.00 |
+|          26.00 |
+|          27.28 |
+|          45.66 |
+|          32.00 |
+|          33.00 |
+|          45.00 |
++----------------+
+7 rows in set (0.00 sec)
+
+mysql> show index from plantlogs;
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table     | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| plantlogs |          0 | PRIMARY  |            1 | log_id      | A         |           9 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+1 row in set (0.02 sec)
+
+SECTION 7:-TRANSACTION AND CONTROL-
+TCL-(COMMIT, ROLLBACK, SAVEPOINT)
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> update plantlogs set moisture_level=moisture_level+10.01 where plant_id=101;
+Query OK, 3 rows affected (0.01 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> select * from plantlogs;
++--------+----------+----------------+-------------+----------+-------------+
+| log_id | plant_id | moisture_level | temperature | humidity | pump_status |
++--------+----------+----------------+-------------+----------+-------------+
+|      1 |      101 |          35.01 |       35.00 |    34.00 | OFF         |
+|      2 |      102 |          26.00 |       25.67 |    45.45 | OFF         |
+|      3 |      103 |          27.28 |       25.67 |    35.00 | OFF         |
+|      4 |      104 |          45.66 |       54.90 |    87.00 | OFF         |
+|      5 |      105 |          97.48 |       78.00 |    44.00 | ON          |
+|      6 |      107 |          79.64 |       64.00 |    75.00 | OFF         |
+|      7 |      108 |          32.00 |       56.50 |    54.00 | OFF         |
+|      8 |      109 |          33.00 |       55.00 |    46.00 | ON          |
+|      9 |      110 |          45.00 |       45.00 |    55.00 | OFF         |
+|     10 |      101 |          55.51 |        NULL |     NULL | OFF         |
+|     11 |      105 |          40.04 |        NULL |     NULL | OFF         |
+|     12 |      101 |          55.51 |        NULL |     NULL | OFF         |
+|     13 |      105 |          40.04 |        NULL |     NULL | OFF         |
++--------+----------+----------------+-------------+----------+-------------+
+13 rows in set (0.00 sec)
+
+mysql> update plants set species_name='roses' where plant_id=101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from plants;
++----------+--------------+-----------------+
+| plant_id | species_name | location_zone   |
++----------+--------------+-----------------+
+|      101 | roses        | Indoor-window   |
+|      102 | Tomato       | Balcony-east    |
+|      103 | Basil        | Kitchen-shelf   |
+|      104 | tulsi        | outdoor         |
+|      105 | maize        | kitchen-garden  |
+|      106 | Mango        | outdoor         |
+|      107 | sunflower    | Balcony-east    |
+|      108 | peanuts      | kitchen-garden  |
+|      109 | Roses        | Outdoore-garden |
+|      110 | Rice         | kitchen-shelf   |
+|      111 | Hibiscus     | Balcony-west    |
+|      112 | mint         | kitchen-garden  |
+|      113 | Lotus        | ourdoor-garden  |
++----------+--------------+-----------------+
+13 rows in set (0.00 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> savepoint sp1;
+Query OK, 0 rows affected (0.00 sec)
+mysql> insert into plants( plant_id, species_name)
+    -> values (102, 'cherry');
+ERROR 1062 (23000): Duplicate entry '102' for key 'plants.PRIMARY'
+mysql> rollback to sp1;
+ERROR 1305 (42000): SAVEPOINT sp1 does not exist
+
+DCL-(GRANT AND REVOKE)
+
+
+
+
+
